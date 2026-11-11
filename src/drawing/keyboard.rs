@@ -1,7 +1,7 @@
+use super::Y_STEP;
 use macroquad::prelude::*;
 
 const THICKNESS: f32 = 2.5;
-const Y_STEP: f32 = 100.0;
 
 pub fn draw() {
     for i in 0..3 {

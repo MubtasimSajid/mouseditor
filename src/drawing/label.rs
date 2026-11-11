@@ -1,6 +1,5 @@
+use super::Y_STEP;
 use macroquad::prelude::*;
-
-const Y_STEP: f32 = 100.0;
 
 pub fn draw() {
     let rows = [

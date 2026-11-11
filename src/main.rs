@@ -6,8 +6,10 @@ const RADIUS: f32 = 12.0;
 
 #[macroquad::main("mouseditor")]
 async fn main() {
-    let mut x_pos = screen_width() / 2.0;
-    let mut y_pos = screen_height() / 2.0;
+    let mut x_pos = screen_width() / 1.5;
+    let mut y_pos = screen_height() / 1.5;
+
+    let mut editor = drawing::editor::Editor::new();
 
     loop {
         clear_background(LIGHTGRAY);
@@ -26,16 +28,11 @@ async fn main() {
             // Take in keypress
         }
 
-        draw_line(
-            screen_width() / 2.0,
-            0.0,
-            screen_width() / 2.0,
-            screen_height(),
-            5.0,
-            BLUE,
-        );
+        draw_line(screen_width() / 2.0, 0.0, screen_width() / 2.0, screen_height(), 13.0, BLUE);
         drawing::keyboard::draw();
         drawing::label::draw();
+        editor.draw();
+        egui_macroquad::draw();
         draw_circle(x_pos, y_pos, RADIUS, RED);
 
         next_frame().await;
