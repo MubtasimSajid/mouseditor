@@ -12,7 +12,7 @@ async fn main() {
     let mut editor = drawing::editor::Editor::new();
 
     loop {
-        clear_background(LIGHTGRAY);
+        clear_background(WHITE);
 
         if is_key_down(KeyCode::Right) || is_key_down(KeyCode::L) {
             x_pos = f32::min(screen_width() - RADIUS, x_pos + MOVE_VAL);
@@ -24,8 +24,15 @@ async fn main() {
             y_pos = f32::min(screen_height() - RADIUS, y_pos + MOVE_VAL);
         } else if is_key_down(KeyCode::Escape) || is_key_down(KeyCode::Q) {
             break;
-        } else if is_key_down(KeyCode::Enter) {
+        } else if is_key_down(KeyCode::Enter) || is_key_down(KeyCode::Space) {
             // Take in keypress
+            let ch: char;
+            if editor.cur_pos % 2 != 0 {
+                ch = 'o';
+            } else {
+                ch = 'e';
+            }
+            editor.insert_text(editor.cur_pos, ch);
         }
 
         draw_line(screen_width() / 2.0, 0.0, screen_width() / 2.0, screen_height(), 13.0, BLUE);

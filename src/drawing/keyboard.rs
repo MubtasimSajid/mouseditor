@@ -77,7 +77,7 @@ pub fn draw() {
         (screen_width() / 2.0) + (screen_width() * 13.0 / 30.0),
         screen_height() / 2.0 + (Y_STEP / 2.0),
         THICKNESS,
-        LIGHTGRAY,
+        WHITE,
     );
 
     draw_line(
@@ -86,7 +86,7 @@ pub fn draw() {
         (screen_width() / 2.0) + (screen_width() * 13.0 / 30.0),
         screen_height() / 2.0 + (Y_STEP / 2.0),
         THICKNESS,
-        LIGHTGRAY,
+        WHITE,
     );
 
     draw_line(
@@ -105,7 +105,7 @@ pub fn draw() {
             (screen_width() / 2.0) + (screen_width() * (i as f32) / 30.0),
             screen_height() / 2.0 + (Y_STEP * 2.0) + (Y_STEP / 2.0),
             THICKNESS,
-            LIGHTGRAY,
+            WHITE,
         );
     }
 }
