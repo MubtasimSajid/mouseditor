@@ -1,0 +1,5 @@
+- [ ] Line wrapping
+- [ ] Type letters based on cursor position
+- [ ] Implement text manipulation with backspace, delete, enter, etc.
+- [ ] Opening files (& maybe folders)
+- [ ] Way to run codes
